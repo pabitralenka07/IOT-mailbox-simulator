@@ -1,0 +1,15 @@
+{
+  "name": "iot-mailbox-simulator",
+  "version": "1.0.0",
+  "description": "IoT Mailbox Simulator with zero-dependency Node.js HTTP/SSE backend and offline browser fallback.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}

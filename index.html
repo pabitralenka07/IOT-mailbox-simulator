@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IoT Mailbox Simulator</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="iot-mailbox.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-row">
+        <h1>IoT Mailbox Simulator</h1>
+        <span id="connection-badge" class="connection-badge connection-offline" role="status" aria-live="polite">
+          Mode: Offline Simulator
+        </span>
+      </div>
+      <p class="app-subtitle">
+        Simulated light-sensor callbacks for detecting when physical snail mail arrives.
+      </p>
+    </header>
+
+    <main class="dashboard">
+      <!-- Control Panel -->
+      <section class="card control-panel" aria-labelledby="controls-heading">
+        <h2 id="controls-heading">Control Panel</h2>
+
+        <div class="button-group" role="group" aria-label="Monitoring controls">
+          <button type="button" id="start-btn" class="btn btn-primary">
+            Start Monitoring
+          </button>
+          <button type="button" id="stop-btn" class="btn btn-secondary" disabled>
+            Stop Monitoring
+          </button>
+          <button type="button" id="reset-btn" class="btn btn-outline">
+            Reset
+          </button>
+        </div>
+
+        <div class="field-group">
+          <label for="interval-input" class="field-label">
+            Polling interval (ms)
+          </label>
+          <input
+            type="number"
+            id="interval-input"
+            class="text-input"
+            value="500"
+            min="100"
+            max="2000"
+            step="50"
+            aria-describedby="interval-help interval-error"
+          >
+          <p id="interval-help" class="field-help">
+            Choose 100–2000 ms. A longer interval can miss a quick door open/close delivery.
+          </p>
+          <p id="interval-error" class="field-error" role="alert" hidden></p>
+        </div>
+
+        <div class="toggle-group">
+          <label class="checkbox-row" for="simulate-open-checkbox">
+            <input type="checkbox" id="simulate-open-checkbox" class="checkbox-input">
+            <span>Simulate door left open</span>
+          </label>
+
+          <label class="checkbox-row" for="mute-checkbox">
+            <input type="checkbox" id="mute-checkbox" class="checkbox-input">
+            <span>Mute audio alerts</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Notification Panel -->
+      <section class="card notification-panel" aria-labelledby="notification-heading">
+        <div class="panel-header">
+          <h2 id="notification-heading">Mailbox Status</h2>
+          <div id="door-badge" class="door-badge state-idle" aria-label="Current mailbox door state: Idle">
+            <span id="door-icon" class="door-icon" aria-hidden="true">&#x23F8;&#xFE0F;</span>
+            <span id="door-state-text">IDLE</span>
+          </div>
+        </div>
+
+        <div id="notification-box" class="notification-box state-idle">
+          <p id="notification-status" class="notification-message" role="status" aria-live="polite">
+            Monitoring idle. Press Start Monitoring to begin.
+          </p>
+          <p id="notification-alert" class="notification-message" role="alert" aria-live="assertive" hidden></p>
+        </div>
+      </section>
+
+      <!-- Scrollable Log Panel -->
+      <section class="card log-panel" aria-labelledby="log-heading">
+        <div class="panel-header">
+          <h2 id="log-heading">Activity Log</h2>
+          <span id="log-count" class="log-count" aria-live="off">0 / 500 entries</span>
+        </div>
+
+        <ol
+          id="log-list"
+          class="log-list"
+          tabindex="0"
+          aria-label="Mailbox activity log"
+        ></ol>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
